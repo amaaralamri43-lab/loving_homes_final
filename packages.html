@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Packages - Loving Homes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Loving Homes</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="packages.html">Packages</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="faq.html">FAQs</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content-box">
+    <h2>Choose the Best Package for Your Dog</h2>
+    <p style="text-align:center; margin-bottom: 25px;">
+      We offer flexible care packages tailored to your dog's needs and lifestyle.
+    </p>
+
+    <!-- Package Cards Container -->
+    <div class="package-container">
+
+      <!-- Premium Package -->
+      <div class="package-card">
+        <div class="img-space"></div>
+        <h3>Premium Package</h3>
+        <p>The ultimate experience for the discerning dog.</p>
+        <ul>
+          <li>4 walks/activities per day</li>
+          <li>Private grass play area</li>
+          <li>Daily photo/video updates</li>
+          <li>Treats included (as approved)</li>
+        </ul>
+      </div>
+
+      <!-- Classic Package -->
+      <div class="package-card">
+        <div class="img-space"></div>
+        <h3>Classic Package</h3>
+        <p>Our most popular and balanced package.</p>
+        <ul>
+          <li>3 walks/activities per day</li>
+          <li>Indoor play barn access</li>
+          <li>Zen relaxation area</li>
+          <li>One grooming session</li>
+        </ul>
+      </div>
+
+      <!-- Day Package -->
+      <div class="package-card">
+        <div class="img-space"></div>
+        <h3>Day Package</h3>
+        <p>Perfect for when you're away for the day.</p>
+        <ul>
+          <li>2 walks per day</li>
+          <li>Outdoor play area</li>
+          <li>Agility track access</li>
+          <li>Sand digging pit fun</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ================= PACKAGE CALCULATOR ================= -->
+
+    <h2 style="text-align:center; margin-top: 40px;">Package Cost Calculator</h2>
+
+    <div class="calculator">
+
+      <div class="form-group">
+        <label for="packageSelect">Select Package:</label>
+        <select id="packageSelect">
+          <option value="">Choose a package</option>
+          <option value="premium" data-price="150">Premium Package - $150/night</option>
+          <option value="classic" data-price="100">Classic Package - $100/night</option>
+          <option value="day" data-price="50">Day Package - $50/day</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="nights">Number of Nights/Days:</label>
+        <input type="number" id="nights" min="1" max="30" value="1">
+      </div>
+
+      <div class="form-group">
+        <label>Additional Services:</label>
+        <label><input type="checkbox" name="extras" value="20"> Extra Grooming Session (+$20)</label><br>
+        <label><input type="checkbox" name="extras" value="15"> Training Session (+$15)</label><br>
+        <label><input type="checkbox" name="extras" value="25"> Premium Food Plan (+$25)</label>
+      </div>
+
+      <button class="calc-btn" onclick="calculateTotal()">Calculate Total</button>
+
+      <div id="calculationResult" class="calc-output">
+        <h3>Cost Breakdown</h3>
+        <p id="baseCost"></p>
+        <p id="extraCost"></p>
+        <p id="totalCost" style="font-weight:bold; font-size:1.2em;"></p>
+      </div>
+
+    </div>
+
+    <!-- ================= END CALCULATOR ================= -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Loving Homes. All rights reserved.
+  </footer>
+
+  <!-- Calculator Script -->
+  <script>
+    function calculateTotal() {
+      const packageSelect = document.getElementById('packageSelect');
+      const selectedOption = packageSelect.options[packageSelect.selectedIndex];
+      const nights = parseInt(document.getElementById('nights').value) || 1;
+
+      if (!selectedOption.value) {
+        alert('Please select a package first!');
+        return;
+      }
+
+      const basePrice = parseInt(selectedOption.getAttribute('data-price'));
+      const baseCost = basePrice * nights;
+
+      let extraCost = 0;
+      const extras = document.querySelectorAll('input[name="extras"]:checked');
+      extras.forEach(item => {
+        extraCost += parseInt(item.value);
+      });
+
+      const totalCost = baseCost + extraCost;
+
+      document.getElementById('baseCost').textContent =
+        `Base Package (${nights} ${nights === 1 ? 'night' : 'nights'}): $${baseCost}`;
+
+      document.getElementById('extraCost').textContent =
+        `Additional Services: $${extraCost}`;
+
+      document.getElementById('totalCost').textContent =
+        `Total: $${totalCost}`;
+
+      document.getElementById('calculationResult').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
